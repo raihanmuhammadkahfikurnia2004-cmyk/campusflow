@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusFlow • Today</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="planner.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a href="index.html" class="logo" aria-label="CampusFlow home">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#102e50"/><path fill="#73ebcf" d="M5 14 18 7l13 7-13 7z"/><path fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" d="m9 20 9 5 9-5M30 15v8"/></svg>
+      <span>Campus<b>Flow</b></span>
+    </a>
+    <nav aria-label="Main"><a href="#today" id="todayLink">Today</a><a href="#week" id="weekLink">Week</a><a href="about.html">About</a></nav>
+    <button class="alt" id="sample" type="button">Try example</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="storage" role="status" class="notice" hidden></div>
+  <div id="example" role="status" class="notice" hidden>Example Monday at 10:10 · The clock is paused. Exit the example to return to your own schedule.</div>
+  <div class="pagehead">
+    <div><p class="date" id="date"></p><h1 id="heading">Today</h1></div>
+    <button class="primary" id="addClass" type="button"><span aria-hidden="true">+</span> Add class</button>
+  </div>
+  <div id="today">
+    <section class="hero" aria-labelledby="headline">
+      <div class="heroContent">
+        <p class="kicker" id="eyebrow"></p>
+        <h2 id="headline"></h2>
+        <p id="detail"></p>
+        <div class="walking"><span id="estimate"></span><button type="button" id="adjust">Adjust time</button></div>
+      </div>
+    </section>
+    <div class="columns">
+      <section class="card">
+        <div class="sectionTitle"><h2>Today's classes</h2><a class="action" href="#week">View week</a></div>
+        <div id="classes"></div>
+      </section>
+      <section class="card">
+        <div class="sectionTitle"><h2>My tasks</h2><button class="action" id="addTask" type="button"><span aria-hidden="true">+</span> Add task</button></div>
+        <p class="helper" id="taskHint"></p>
+        <div id="tasks"></div>
+      </section>
+    </div>
+  </div>
+  <section id="week" class="card" aria-label="Weekly schedule" hidden></section>
+  <footer id="footnote"></footer>
+</main>
+
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="entry">
+    <div class="sectionTitle">
+      <h2 id="editorTitle"></h2>
+      <button type="button" data-close class="icon close" aria-label="Close">×</button>
+    </div>
+    <fieldset id="normal">
+      <label><span id="nameLabel">Class name</span><input id="title" maxlength="72" required autocomplete="off"></label>
+    </fieldset>
+    <fieldset id="course">
+      <label>Day<select id="day"></select></label>
+      <div class="pair">
+        <label>Start<input id="start" type="time" required></label>
+        <label>End<input id="end" type="time" required></label>
+      </div>
+      <label>Room (optional)<input id="room" maxlength="50" placeholder="e.g. A201"></label>
+      <p class="helper">Repeats every week on this day. Times use your device's local clock.</p>
+    </fieldset>
+    <fieldset id="task">
+      <label>Estimated minutes<input id="duration" type="number" min="1" max="1440" required></label>
+    </fieldset>
+    <fieldset id="timing">
+      <p class="helper">Allow enough time to walk to your task and then to class. This estimate applies to all breaks.</p>
+      <label>Walking time (minutes)<input id="walk" type="number" min="0" max="180" required></label>
+      <label>Extra buffer (minutes)<input id="buffer" type="number" min="0" max="180" required></label>
+    </fieldset>
+    <p id="error" role="alert"></p>
+    <div class="controls">
+      <button id="remove" class="danger" type="button">Delete</button>
+      <button data-close class="alt" type="button">Cancel</button>
+      <button id="save" class="primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">Delete this item?</h2>
+  <p id="confirmText"></p>
+  <div class="controls"><button type="button" class="alt" data-close>Cancel</button><button id="delete" class="danger solid" type="button">Delete</button></div>
+</dialog>
+</body>
+</html>
